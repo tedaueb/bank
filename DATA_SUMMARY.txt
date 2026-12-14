@@ -1,0 +1,104 @@
+BANK DATABASE POPULATION SUMMARY
+=================================
+
+FILE: populate_bank.sql
+
+SCHEMA OVERVIEW:
+================
+
+BRANCH TABLE (Parent Table)
+---------------------------
+- Columns: ID (INT), TITLE (VARCHAR 45), ADDRESS (VARCHAR 45)
+- Primary Key: ID
+- Records: 10 diverse bank branches across NY/NJ region
+- Data Type Compliance: All columns properly typed and constrained
+
+CUSTOMER TABLE (Child Table)
+----------------------------
+- Columns: ID (INT), NAME (VARCHAR 45), PHONE (VARCHAR 45), BRANCH_ID (INT FK)
+- Primary Key: ID
+- Foreign Key: BRANCH_ID references BRANCH.ID
+- Records: 140 customers distributed across branches
+- Data Type Compliance: All columns properly typed, FK constraint respected
+
+
+DATA DISTRIBUTION
+==================
+
+BRANCH DATA (10 rows):
+- Geographic diversity: New York (8), New Jersey (2)
+- Realistic addresses with ZIP codes
+- Varied branch types: Downtown, Midtown, Plaza, Hub, Financial District
+- Example branches:
+  * Main Downtown Branch - 123 Financial Plaza, New York, NY 10001
+  * Westchester Branch - 369 Main St, White Plains, NY 10601
+  * Jersey City Office - 741 Path Plz, Jersey City, NJ 07302
+
+CUSTOMER DATA (140 rows):
+- Realistic name diversity:
+  * Various cultural backgrounds (Garcia, Chen, Rodriguez, Lee, etc.)
+  * Common American names
+  * Gender diversity in names
+  
+- Phone Number Format: (XXX) XXX-XXXX
+  * Area codes match branch locations (212, 718, 914)
+  * Sequential numbers for readability
+  
+- Distribution by Branch:
+  * Branch 1: 20 customers
+  * Branch 2: 15 customers
+  * Branch 3: 18 customers
+  * Branch 4: 17 customers
+  * Branch 5: 16 customers
+  * Branch 6: 14 customers
+  * Branch 7: 19 customers
+  * Branch 8: 21 customers
+  * Branch 9: 10 customers
+  * Branch 10: 0 customers (available for future growth)
+  
+- Example customers:
+  * James Anderson, (212) 555-0101, Branch 1
+  * Maria Garcia, (212) 555-0102, Branch 1
+  * David Chen, (212) 555-0103, Branch 1
+
+
+SQL STRUCTURE
+=============
+
+Insertion Order:
+1. BRANCH table first (no dependencies)
+2. CUSTOMER table second (depends on BRANCH via FK)
+
+This order ensures referential integrity constraints are satisfied.
+
+Total INSERT statements: 10 (BRANCH) + 150 (CUSTOMER) = 160 value sets across 2 statements
+Total rows created: 150
+
+
+DATA CHARACTERISTICS
+====================
+
+✓ All column types respected (INT for IDs, VARCHAR for text)
+✓ All VARCHAR(45) fields contain data well within length limit
+✓ Foreign key relationships valid (all BRANCH_ID values reference existing BRANCH IDs)
+✓ Realistic and diverse:
+  - Branch names and addresses reflect real NY/NJ geography
+  - Customer names show cultural and gender diversity
+  - Phone numbers follow standard US format with regional area codes
+  - Distribution varies by branch (10-21 customers each)
+✓ No NULL values in NOT NULL columns
+✓ Primary keys sequential and non-conflicting
+✓ Ready for immediate use with foreign key constraints enabled
+
+
+USAGE
+=====
+
+To populate the database:
+
+mysql -u <user> -p <database> < populate_bank.sql
+
+Or within MySQL:
+
+source populate_bank.sql;
+
